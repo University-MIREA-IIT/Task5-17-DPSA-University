@@ -11,50 +11,73 @@ void swap(int& a, int& b) {
     b = temp;
 }
 
-void adjust(int indexes[], int data[], int index, int n, int& swaps, int& comparisons) {
+void adjust(int data[], int index, int n, int& swaps, int& comparisons) {
     int largest = index;
     int left = 2*index + 1;
     int right = 2*index + 2;
 
-    if (left < n && data[indexes[left]] > data[indexes[largest]])
+    if (left < n && data[left] > data[largest])
         largest = left;
 
-    if (right < n && data[indexes[right]] > data[indexes[largest]])
+    if (right < n && data[right] > data[largest])
         largest = right;
 
     comparisons += 2;
 
     if (largest != index) {
         swaps++;
-        swap(indexes[index], indexes[largest]);
-        adjust(indexes, data, largest, n, swaps, comparisons);
+        swap(data[index], data[largest]);
+        adjust(data, largest, n, swaps, comparisons);
     }
 }
 
 void TournamentSort(int data[], int n) {
-    int indexes[n], sorted_data[n];
     int comparisons = 0, swaps = 0;
 
-    for (int i = 0; i < n; i++) {
-        indexes[i] = i;
-    }
-
     for (int i = n / 2 - 1; i >= 0; i--) {
-        adjust(indexes, data, i, n, swaps, comparisons);
+        adjust(data, i, n, swaps, comparisons);
     }
 
-    for (int i = n - 1; i >= 0; i--) {
+    for (int i = n - 1; i >= 1; i--) {
         swaps++;
-        swap(indexes[0], indexes[i]);
-        adjust(indexes, data, 0, n, swaps, comparisons);
+        swap(data[0], data[i]);
+        adjust(data, 0, i, swaps, comparisons);
     }
 
-    for (int i = 0; i < n; ++i) {
-        sorted_data[i] = data[indexes[i]];
-    }
+    cout<<"Swaps: "<<swaps<<endl;
+    cout<<"Comparisons: "<<comparisons<<endl;
+}
 
-    for (int i = 0; i < n; i++) {
-        data[i] = sorted_data[i];
+void CocktailSort(int arr[], int n) {
+    unsigned long long int comparisons = 0, swaps = 0;
+    bool swapped = true;
+    int start = 0;
+    int end = n - 1;
+
+    while (swapped) {
+        swapped = false;
+        for (int i = start; i < end; i++) {
+            comparisons++;
+            if (arr[i] > arr[i + 1]) {
+                std::swap(arr[i], arr[i + 1]);
+                swapped = true;
+                swaps++;
+            }
+        }
+        if (!swapped) break;
+
+        swapped = false;
+        end--;
+
+        for (int i = end - 1; i >= start; i--) {
+            comparisons++;
+            if (arr[i] > arr[i + 1]) {
+                std::swap(arr[i], arr[i + 1]);
+                swapped = true;
+                swaps++;
+            }
+        }
+        start++;
     }
 
     cout<<"Swaps: "<<swaps<<endl;

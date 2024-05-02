@@ -10,13 +10,26 @@ int main() {
     cin>>n;
     int* data = new int[n];
 
-    RandomArrayInRange(data, n, 0, 100);
+//    RandomArrayInRange(data, n, 0, 100);
 
-    PrintArray(data, n);
+    for (int i = 0; i < n; i++) {
+        data[i] = i;
+    }
 
-    TournamentSort(data, n);
+//    PrintArray(data, n);
 
-    PrintArray(data, n);
+    unsigned int start = clock();
+
+//    TournamentSort(data, n);
+    CocktailSort(data, n);
+
+    unsigned int end = clock();
+
+//    PrintArray(data, n);
+
+    cout<<"Time: "<<(end - start) / (double)CLOCKS_PER_SEC<<" sec"<<endl;
+
+    delete[] data;
 
     return 0;
 }
